@@ -9,50 +9,23 @@ export function HighlightsSection() {
   const [isTransitioning, setIsTransitioning] = useState(false)
 
   const highlights = [
-    {
-      id: 1,
-      title: "Ultrapassagem Épica de Hamilton",
-      description: "Lewis Hamilton executa uma manobra incrível na curva 3",
-      videoUrl: "/videos/highlight-1.mp4",
-      duration: "2:15",
-      date: "15 Nov 2024",
-      type: "local",
-    },
+   {
+  id: 1,
+  title: "Di rangel ultrapassando em Imola",
+  description: "Di rangel ultrapassando em Imola",
+  videoUrl: "/videos/dirangel.mp4",
+  duration: "0:30",
+  date: "2024-11-15", // formato ISO é mais confiável se for manipular data
+  type: "local"
+},
     {
       id: 2,
-      title: "Pole Position de Verstappen",
-      description: "Max Verstappen conquista a pole com tempo recorde",
-      videoUrl: "/videos/highlight-2.mp4",
-      duration: "1:45",
+      title: "ultrapassagem de heitor monaco",
+      description: "Ultrapassagem de heitor monaco com sua visa cash",
+      videoUrl: "/videos/heitormonaco.mp4",
+      duration: "0:20",
       date: "14 Nov 2024",
       type: "local",
-    },
-    {
-      id: 3,
-      title: "Pit Stop Perfeito da Ferrari",
-      description: "Equipe Ferrari executa pit stop em tempo recorde",
-      videoUrl: "/videos/highlight-3.mp4",
-      duration: "0:30",
-      date: "15 Nov 2024",
-      type: "local",
-    },
-    {
-      id: 4,
-      title: "Batalha Roda a Roda",
-      description: "Disputa intensa entre Leclerc e Russell",
-      videoUrl: "/videos/highlight-4.mp4",
-      duration: "3:20",
-      date: "15 Nov 2024",
-      type: "local",
-    },
-    {
-      id: 5,
-      title: "Momento Especial da F1",
-      description: "Vídeo destacado da temporada atual",
-      videoUrl: "https://www.youtube.com/embed/iDa7j8LPJfg",
-      duration: "N/A",
-      date: "16 Nov 2024",
-      type: "youtube",
     },
   ]
 
@@ -87,19 +60,19 @@ export function HighlightsSection() {
 
   return (
     <section id="highlights" className="py-20 bg-gray-900">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-white mb-4">Melhores Momentos</h2>
-          <p className="text-gray-300 text-lg max-w-2xl mx-auto">
+      <div className="container px-4 mx-auto">
+        <div className="mb-12 text-center">
+          <h2 className="mb-4 text-4xl font-bold text-white">Melhores Momentos</h2>
+          <p className="max-w-2xl mx-auto text-lg text-gray-300">
             Reviva os momentos mais emocionantes da temporada de Fórmula 1
           </p>
         </div>
 
         <div className="max-w-4xl mx-auto">
-          <div className="bg-black rounded-lg overflow-hidden shadow-2xl relative">
+          <div className="relative overflow-hidden bg-black rounded-lg shadow-2xl">
             <button
               onClick={prevVideo}
-              className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10 bg-gray-600 hover:bg-gray-500 text-white p-3 rounded-full transition-all duration-200 opacity-80 hover:opacity-100"
+              className="absolute z-10 p-3 text-white transition-all duration-200 transform -translate-y-1/2 bg-gray-600 rounded-full left-4 top-1/2 hover:bg-gray-500 opacity-80 hover:opacity-100"
               aria-label="Vídeo anterior"
             >
               <ChevronLeft className="w-6 h-6" />
@@ -107,7 +80,7 @@ export function HighlightsSection() {
 
             <button
               onClick={nextVideo}
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 z-10 bg-gray-600 hover:bg-gray-500 text-white p-3 rounded-full transition-all duration-200 opacity-80 hover:opacity-100"
+              className="absolute z-10 p-3 text-white transition-all duration-200 transform -translate-y-1/2 bg-gray-600 rounded-full right-4 top-1/2 hover:bg-gray-500 opacity-80 hover:opacity-100"
               aria-label="Próximo vídeo"
             >
               <ChevronRight className="w-6 h-6" />
@@ -129,7 +102,7 @@ export function HighlightsSection() {
               ) : (
                 <video
                   key={highlights[currentVideo].videoUrl}
-                  className="w-full h-full object-cover"
+                  className="object-cover w-full h-full"
                   controls
                   onEnded={nextVideo}
                 >
@@ -141,10 +114,10 @@ export function HighlightsSection() {
 
             {/* Video Info */}
             <div className="p-6">
-              <div className="flex justify-between items-start mb-4">
+              <div className="flex items-start justify-between mb-4">
                 <div>
-                  <h3 className="text-2xl font-bold text-white mb-2">{highlights[currentVideo].title}</h3>
-                  <p className="text-gray-300 mb-4">{highlights[currentVideo].description}</p>
+                  <h3 className="mb-2 text-2xl font-bold text-white">{highlights[currentVideo].title}</h3>
+                  <p className="mb-4 text-gray-300">{highlights[currentVideo].description}</p>
                   <div className="flex items-center gap-4 text-sm text-gray-400">
                     <div className="flex items-center gap-1">
                       <Clock className="w-4 h-4" />
