@@ -52,21 +52,22 @@ const teams = [
   },
 ]
 
-export function TeamsSection() {
+export function TeamsSection()
+ {
   return (
     <section id="times" className="py-20">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">Times e Pilotos</h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+      <div className="container px-4 mx-auto">
+        <div className="mb-16 text-center">
+          <h2 className="mb-6 text-4xl font-bold md:text-5xl text-foreground">Times e Pilotos</h2>
+          <p className="max-w-2xl mx-auto text-xl text-muted-foreground">
             Conheça as equipes que competem na Liga CCM e seus pilotos principais.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {teams.map((team, index) => (
-            <Card key={index} className="hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-              <CardHeader className="text-center pb-4">
+            <Card key={index} className="transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+              <CardHeader className="pb-4 text-center">
                 <div className="relative">
                   <div
                     className={`w-20 h-20 mx-auto mb-4 ${team.color} rounded-full flex items-center justify-center shadow-lg`}
@@ -74,7 +75,7 @@ export function TeamsSection() {
                     <img
                       src={team.logo || "/placeholder.svg"}
                       alt={`${team.name} logo`}
-                      className="w-12 h-12 object-contain"
+                      className="object-contain w-12 h-12"
                     />
                   </div>
                   <Badge variant="secondary" className="absolute -top-2 -right-2">
@@ -82,15 +83,15 @@ export function TeamsSection() {
                   </Badge>
                 </div>
                 <CardTitle className="text-xl font-bold text-card-foreground">{team.name}</CardTitle>
-                <p className="text-muted-foreground font-medium">{team.driver}</p>
+                <p className="font-medium text-muted-foreground">{team.driver}</p>
               </CardHeader>
               <CardContent className="pt-0">
                 <div className="grid grid-cols-2 gap-4 text-center">
-                  <div className="bg-muted/50 rounded-lg p-3">
+                  <div className="p-3 rounded-lg bg-muted/50">
                     <div className="text-2xl font-bold text-primary">{team.points}</div>
                     <div className="text-sm text-muted-foreground">Pontos</div>
                   </div>
-                  <div className="bg-muted/50 rounded-lg p-3">
+                  <div className="p-3 rounded-lg bg-muted/50">
                     <div className="text-2xl font-bold text-accent">{team.wins}</div>
                     <div className="text-sm text-muted-foreground">Vitórias</div>
                   </div>
